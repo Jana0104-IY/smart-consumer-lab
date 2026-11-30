@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🛍️ Smart Consumer & Online Safety — Interactive Lesson</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --accent: #0d9488;
+      --accent-light: #ccfbf1;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 80px;
+    }
+
+    /* Sticky Top Progress Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .top-bar-brand {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      max-width: 440px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #0d9488, #f59e0b);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .xp-badge {
+      background: var(--amber-light);
+      color: #92400e;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Hero Header */
+    header {
+      background: radial-gradient(circle at top right, #3b82f6, #1e3a8a 70%);
+      color: #fff;
+      padding: 44px 20px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      opacity: 0.94;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      margin-top: 42px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Vocabulary Grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .vocab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .vocab-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.1);
+    }
+
+    .word-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .word-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .word-title {
+      font-size: 1.16rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .transcription {
+      font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .translation {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .definition {
+      font-size: 0.92rem;
+      color: #334155;
+      margin-bottom: 12px;
+    }
+
+    .example-box {
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.85rem;
+      color: #475569;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .audio-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      border-radius: 10px;
+      min-width: 34px;
+      height: 34px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: background 0.15s, transform 0.1s;
+      flex-shrink: 0;
+    }
+
+    .audio-btn:hover { background: #bfdbfe; }
+    .audio-btn:active { transform: scale(0.92); }
+    .audio-btn.playing { background: var(--primary); color: #fff; }
+
+    /* Tasks */
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .task-desc {
+      color: #475569;
+      margin-bottom: 20px;
+      font-size: 0.96rem;
+    }
+
+    /* Task 1 (No Audio) */
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 36px 1fr 240px;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: border-color 0.15s;
+    }
+
+    .match-row:hover { border-color: #93c5fd; }
+
+    .q-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 720px) {
+      .match-row { grid-template-columns: 36px 1fr; }
+      .match-row select { grid-column: 1 / -1; }
+    }
+
+    .match-sentence {
+      font-size: 0.96rem;
+      color: #1e293b;
+    }
+
+    select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    select.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+    }
+
+    select.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: #7f1d1d;
+    }
+
+    /* Task 2: Detective Cases */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .case-box {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 20px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .case-stamp {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .case-title {
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 1.08rem;
+    }
+
+    .case-text {
+      font-size: 0.94rem;
+      color: #334155;
+      margin-top: 8px;
+    }
+
+    .case-prompt {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .case-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .case-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #0f172a;
+      background: #fff;
+    }
+
+    .case-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .case-input.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+    }
+
+    .case-input.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: #7f1d1d;
+    }
+
+    /* Task 3: Gap Fill without Word Bank */
+    .story-text {
+      font-size: 1.04rem;
+      line-height: 2.3;
+      color: #1e293b;
+      background: #f8fafc;
+      padding: 22px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .gap-input {
+      border: none;
+      border-bottom: 2.5px solid var(--primary);
+      background: #ffffff;
+      padding: 2px 8px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      width: 185px;
+      border-radius: 6px 6px 0 0;
+      text-align: center;
+    }
+
+    .gap-input:focus {
+      outline: none;
+      background: #dbeafe;
+    }
+
+    .gap-input.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+    }
+
+    .gap-input.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: #7f1d1d;
+    }
+
+    /* Task 4: Listening True/False */
+    .listen-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .listen-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 18px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .listen-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .listen-call-badge {
+      background: var(--purple-light);
+      color: var(--purple);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .listen-statement {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .tf-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tf-btn {
+      padding: 7px 16px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tf-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tf-btn.correct {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .tf-btn.wrong {
+      background: var(--error);
+      color: #fff;
+      border-color: var(--error);
+    }
+
+    /* Task 5: Reading Passage & MCQ */
+    .reading-article {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      color: #1e293b;
+    }
+
+    .reading-article h3 {
+      color: #92400e;
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reading-article p {
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    .reading-article p:last-child {
+      margin-bottom: 0;
+    }
+
+    .mcq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mcq-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .mcq-q {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .mcq-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mcq-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      cursor: pointer;
+      font-size: 0.94rem;
+      transition: border-color 0.15s;
+    }
+
+    .mcq-opt:hover { border-color: #93c5fd; }
+
+    .mcq-opt.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .mcq-opt.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: #7f1d1d;
+    }
+
+    /* Buttons */
+    .btn-row {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn:hover { background: #1d4ed8; }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-secondary:hover { background: #cbd5e1; }
+
+    .score-msg {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+    }
+
+    /* Keys Section */
+    .keys-wrapper {
+      margin-top: 46px;
+      text-align: center;
+    }
+
+    .keys-panel {
+      display: none;
+      text-align: left;
+      margin-top: 18px;
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .keys-panel.open { display: block; }
+
+    .keys-panel h3 {
+      margin-bottom: 16px;
+      font-size: 1.3rem;
+      color: #0f172a;
+    }
+
+    .keys-block {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .keys-block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .keys-block h4 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .keys-block ul {
+      padding-left: 20px;
+      font-size: 0.94rem;
+      line-height: 1.75;
+    }
+
+    /* Celebration Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 200;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-bar-brand">🛡️ Smart Consumer Lab 💳</div>
+  <div class="progress-wrap">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="xp-badge" id="xpBadge">🏆 0 / 38 pts</div>
+  </div>
+</div>
+
+<header>
+  <h1>🛍️ Smart Consumer & Online Safety 🔐</h1>
+  <p>Интерактивный урок: 16 ключевых терминов финансовой грамотности, безопасных покупок и защиты прав потребителя ✨</p>
+</header>
+
+<main class="container">
+
+  <!-- VOCABULARY -->
+  <section>
+    <div class="section-header">
+      <h2 class="section-title">📚 Vocabulary Bank <span class="badge">16 Terms • 🇬🇧 UK Pronunciation</span></h2>
+    </div>
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </section>
+
+  <!-- TASK 1 -->
+  <section>
+    <div class="section-header">
+      <h2 class="section-title">🧩 Task 1. Read & Match <span class="badge">8 Points</span></h2>
+    </div>
+    <div class="task-card">
+      <p class="task-desc">Прочитайте описание ситуации и выберите подходящий по смыслу термин из списка 👇</p>
+      <div class="match-list" id="matchList"></div>
+      <div class="btn-row">
+        <button class="btn" onclick="checkTask1()">✅ Проверить ответы</button>
+        <button class="btn btn-secondary" onclick="resetTask1()">🔄 Сбросить</button>
+        <span class="score-msg" id="score1"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TASK 2 -->
+  <section>
+    <div class="section-header">
+      <h2 class="section-title">🕵️‍♂️ Task 2. Consumer Detective Cases <span class="badge">14 Points</span></h2>
+    </div>
+    <div class="task-card">
+      <p class="task-desc">Изучите 4 детективных дела из практики онлайн-покупок и <strong>впишите сами</strong> ✍️ подходящие термины из словаря в поля под каждым делом (в любом порядке).</p>
+      <div class="cases-grid" id="casesGrid"></div>
+      <div class="btn-row">
+        <button class="btn" onclick="checkTask2()">🔍 Проверить расследование</button>
+        <button class="btn btn-secondary" onclick="resetTask2()">🔄 Сбросить</button>
+        <span class="score-msg" id="score2"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TASK 3 -->
+  <section>
+    <div class="section-header">
+      <h2 class="section-title">✍️ Task 3. Complete the Story <span class="badge">6 Points</span></h2>
+    </div>
+    <div class="task-card">
+      <p class="task-desc">Вспомните изученные слова и <strong>впишите сами</strong> подходящие термины из словаря в пропуски текста 🧠</p>
+      <div class="story-text" id="storyContainer"></div>
+      <div class="btn-row">
+        <button class="btn" onclick="checkTask3()">✅ Проверить текст</button>
+        <button class="btn btn-secondary" onclick="resetTask3()">🔄 Сбросить</button>
+        <span class="score-msg" id="score3"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TASK 4: LISTENING -->
+  <section>
+    <div class="section-header">
+      <h2 class="section-title">🎧 Task 4. Listening: Customer Support Hotline <span class="badge">5 Points • 🇬🇧 UK Audio</span></h2>
+    </div>
+    <div class="task-card">
+      <p class="task-desc">Прослушайте 5 звонков клиентов в банк и службу поддержки (нажмите 🔊) и определите, верно ли утверждение рядом со звонком (<strong>True</strong> или <strong>False</strong>) 📞</p>
+      <div class="listen-list" id="listenList"></div>
+      <div class="btn-row">
+        <button class="btn" onclick="checkTask4()">✅ Проверить аудирование</button>
+        <button class="btn btn-secondary" onclick="resetTask4()">🔄 Сбросить</button>
+        <span class="score-msg" id="score4"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TASK 5: READING -->
+  <section>
+    <div class="section-header">
+      <h2 class="section-title">📖 Task 5. Reading: SafeShop Buyer Policy <span class="badge">5 Points</span></h2>
+    </div>
+    <div class="task-card">
+      <p class="task-desc">Внимательно прочитайте правила онлайн-маркетплейса <em>SafeShop</em> (включая мелкий шрифт!) и ответьте на 5 вопросов ниже 🧐</p>
+
+      <div class="reading-article">
+        <h3>📄 SafeShop Marketplace — Official Buyer Guidelines & Fine Print</h3>
+        <p><strong>1. Availability & Pre-orders:</strong> If a popular gadget is temporarily <em>out of stock</em>, customers may place a <em>back order</em>. Estimated shipping takes 14 to 21 working days. You can cancel a back order for a full <em>refund</em> at any time before the parcel leaves our warehouse.</p>
+        <p><strong>2. Returns & Complaints:</strong> Under national <em>consumer rights</em> laws, SafeShop provides a strict 14-day <em>return window</em> starting from the day you receive your parcel. Items must be unused and in original packaging. If a product arrives faulty, please file an official <em>complaint</em> via your account dashboard within 48 hours.</p>
+        <p><strong>3. Payments & Buyer Protection:</strong> For high-value orders over £200, SafeShop holds your money in <em>escrow</em> until you confirm safe delivery. Never agree to pay private sellers via a direct <em>wire transaction</em> outside our platform, as SafeShop cannot recover lost funds in cases of external <em>fraud</em>. If you spot an <em>unauthorised transaction</em> on your card, contact your bank immediately to request a <em>chargeback</em>.</p>
+        <p><strong>4. VIP Membership (Fine Print):</strong> During checkout, you may see an <em>upsell</em> offer for SafeShop VIP Club (£1 for the first 7 days). Please note that after the 7-day trial ends, your membership automatically converts into a monthly <em>subscription</em> with a <em>recurring payment</em> of £14.99 billed on the 1st of every month unless cancelled 24 hours in advance.</p>
+      </div>
+
+      <div class="mcq-list" id="mcqList"></div>
+      <div class="btn-row">
+        <button class="btn" onclick="checkTask5()">✅ Проверить чтение</button>
+        <button class="btn btn-secondary" onclick="resetTask5()">🔄 Сбросить</button>
+        <span class="score-msg" id="score5"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEYS -->
+  <div class="keys-wrapper">
+    <button class="btn btn-secondary" id="toggleKeysBtn" onclick="toggleKeys()">🔑 Показать ключи</button>
+    <div class="keys-panel" id="keysPanel">
+      <h3>🔑 Ключи</h3>
+      <div class="keys-block">
+        <h4>🧩 Task 1. Read & Match</h4>
+        <ul id="keysTask1"></ul>
+      </div>
+      <div class="keys-block">
+        <h4>🕵️‍♂️ Task 2. Consumer Detective Cases</h4>
+        <ul>
+          <li><strong>Case #01 (The Disappearing Jacket):</strong> Out of stock, Back order, Refund.</li>
+          <li><strong>Case #02 (The "Free" Trial Trap):</strong> Fine print, Subscription, Recurring payment.</li>
+          <li><strong>Case #03 (The Phishing Text):</strong> Credentials, Unauthorised transaction, Fraud, Chargeback.</li>
+          <li><strong>Case #04 (Buying a Rare Guitar):</strong> Wire transaction, Escrow, Consumer rights, Complaint.</li>
+        </ul>
+      </div>
+      <div class="keys-block">
+        <h4>✍️ Task 3. Complete the Story</h4>
+        <p>1. <strong>upsell</strong> &nbsp;|&nbsp; 2. <strong>return window</strong> &nbsp;|&nbsp; 3. <strong>complaint</strong> &nbsp;|&nbsp; 4. <strong>refund</strong> &nbsp;|&nbsp; 5. <strong>escrow</strong> &nbsp;|&nbsp; 6. <strong>chargeback</strong></p>
+      </div>
+      <div class="keys-block">
+        <h4>🎧 Task 4. Listening (Answers & Audio Scripts)</h4>
+        <ul id="keysTask4"></ul>
+      </div>
+      <div class="keys-block">
+        <h4>📖 Task 5. Reading: SafeShop Buyer Policy</h4>
+        <ul id="keysTask5"></ul>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div class="toast" id="toast">🎉 Браво! Все 38 баллов набраны! Вы настоящий эксперт! 🏆</div>
+
+<script>
+  const VOCAB = [
+    {
+      emoji: "⏳",
+      word: "Back order",
+      ipa: "/ˈbæk ˌɔː.dər/",
+      ru: "Отложенный заказ (товар под заказ)",
+      def: "An order for an item that is temporarily unavailable and will be shipped later when restocked.",
+      ex: "The trainers were popular, so I placed a back order and waited two weeks."
+    },
+    {
+      emoji: "💳",
+      word: "Chargeback",
+      ipa: "/ˈtʃɑːdʒ.bæk/",
+      ru: "Возвратный платёж через банк",
+      def: "A reversal of a card payment arranged by your bank when you dispute a transaction.",
+      ex: "When the seller refused to ship my laptop, I requested a chargeback from my bank."
+    },
+    {
+      emoji: "🚨",
+      word: "Fraud",
+      ipa: "/frɔːd/",
+      ru: "Мошенничество",
+      def: "Intentional deception made for unlawful financial or personal gain.",
+      ex: "Fake online stores are one of the most common types of internet fraud."
+    },
+    {
+      emoji: "🔁",
+      word: "Recurring payment",
+      ipa: "/rɪˌkɜː.rɪŋ ˈpeɪ.mənt/",
+      ru: "Регулярный (автоматический) платёж",
+      def: "An automatic payment charged repeatedly on a set schedule, such as monthly or yearly.",
+      ex: "Check your bank statement to cancel any forgotten recurring payments."
+    },
+    {
+      emoji: "📅",
+      word: "Return window",
+      ipa: "/rɪˈtɜːn ˌwɪn.dəʊ/",
+      ru: "Срок возврата товара",
+      def: "The specific period of days after purchase during which a buyer can send an item back.",
+      ex: "Most clothing shops offer a 30-day return window if you keep the receipt."
+    },
+    {
+      emoji: "🔐",
+      word: "Credentials",
+      ipa: "/krəˈden.ʃəlz/",
+      ru: "Учётные данные (логин и пароль)",
+      def: "Private login information, such as usernames, passwords, or PINs, used to verify identity.",
+      ex: "Never share your banking credentials with anyone in an email or text message."
+    },
+    {
+      emoji: "🏦",
+      word: "Wire transaction",
+      ipa: "/ˈwaɪər trænˌzæk.ʃən/",
+      ru: "Прямой банковский перевод",
+      def: "An electronic transfer of money directly from one bank account to another.",
+      ex: "Scammers often ask for a wire transaction because it is very hard to reverse."
+    },
+    {
+      emoji: "⚖️",
+      word: "Consumer rights",
+      ipa: "/kənˌsjuː.mər ˈraɪts/",
+      ru: "Права потребителей",
+      def: "Laws that protect buyers against unfair business practices and faulty products.",
+      ex: "Knowing your consumer rights helps you get a replacement for a broken phone."
+    },
+    {
+      emoji: "🛑",
+      word: "Unauthorised transaction",
+      ipa: "/ʌnˈɔː.θər.aɪzd trænˌzæk.ʃən/",
+      ru: "Несанкционированная операция",
+      def: "A payment or withdrawal made from your account without your permission.",
+      ex: "I froze my card immediately after spotting an unauthorised transaction from abroad."
+    },
+    {
+      emoji: "🤝",
+      word: "Escrow",
+      ipa: "/ˈes.krəʊ/",
+      ru: "Эскроу (безопасная сделка через посредника)",
+      def: "A neutral third-party service that holds money safely until both buyer and seller meet deal terms.",
+      ex: "Using escrow protects both sides when buying expensive electronics online."
+    },
+    {
+      emoji: "🔍",
+      word: "Fine print",
+      ipa: "/ˌfaɪn ˈprɪnt/",
+      ru: "Мелкий шрифт (скрытые условия договора)",
+      def: "Important restrictions or conditions printed in very small text at the bottom of a contract.",
+      ex: "Always read the fine print before signing up for a free trial."
+    },
+    {
+      emoji: "📢",
+      word: "Complaint",
+      ipa: "/kəmˈpleɪnt/",
+      ru: "Жалоба / претензия",
+      def: "A formal statement expressing dissatisfaction with a product or customer service.",
+      ex: "She filed an official complaint after receiving a damaged parcel."
+    },
+    {
+      emoji: "📈",
+      word: "Upsell",
+      ipa: "/ˈʌp.sel/",
+      ru: "Допродажа (предложение более дорогого варианта)",
+      def: "A sales technique encouraging a customer to buy a pricier upgrade or extra add-ons.",
+      ex: "At checkout, the website tried to upsell me an extended three-year warranty."
+    },
+    {
+      emoji: "💸",
+      word: "Refund",
+      ipa: "/ˈriː.fʌnd/",
+      ru: "Возврат денег",
+      def: "Money returned to a buyer who is unhappy with a product or did not receive it.",
+      ex: "The concert was cancelled, so everyone received a full refund."
+    },
+    {
+      emoji: "🚫",
+      word: "Out of stock",
+      ipa: "/ˌaʊt əv ˈstɒk/",
+      ru: "Нет в наличии",
+      def: "Temporarily sold out and unavailable to buy immediately.",
+      ex: "I wanted to buy the green hoodie, but my size was completely out of stock."
+    },
+    {
+      emoji: "📱",
+      word: "Subscription",
+      ipa: "/səbˈskrɪp.ʃən/",
+      ru: "Подписка",
+      def: "An arrangement to pay regularly in order to receive a service, app, or content.",
+      ex: "He pays £9.99 a month for his music streaming subscription."
+    }
+  ];
+
+  const TASK1_ITEMS = [
+    {
+      sentence: "The shop has sold every single pair of these headphones, so none are left on the shelf right now.",
+      answer: "Out of stock"
+    },
+    {
+      sentence: "You have exactly fourteen days after delivery to send the jacket back if it does not fit you.",
+      answer: "Return window"
+    },
+    {
+      sentence: "A trusted third party holds your money and releases it to the seller only after you confirm delivery.",
+      answer: "Escrow"
+    },
+    {
+      sentence: "At the checkout screen, the website suggests buying the Pro version with extra storage for twenty pounds more.",
+      answer: "Upsell"
+    },
+    {
+      sentence: "Someone stole my card details and bought a plane ticket in another country without my permission.",
+      answer: "Unauthorised transaction"
+    },
+    {
+      sentence: "Tiny grey text at the bottom of the page states that the free trial automatically becomes a paid plan.",
+      answer: "Fine print"
+    },
+    {
+      sentence: "Your bank steps in and forcefully pulls your money back from a dishonest merchant.",
+      answer: "Chargeback"
+    },
+    {
+      sentence: "Never type your username and password into a suspicious link sent by an unknown number.",
+      answer: "Credentials"
+    }
+  ];
+
+  const CASES = [
+    {
+      code: "CASE #01 🧥",
+      title: "The Disappearing Jacket",
+      text: "Liam finds a limited-edition winter coat online, but the website says it is currently unavailable. He decides to pay now and wait three weeks for the next factory shipment. After a month, the shop cancels the delivery and sends his money back.",
+      answers: ["out of stock", "back order", "refund"]
+    },
+    {
+      code: "CASE #02 📱",
+      title: "The 'Free' Trial Trap",
+      text: "Maya signs up for a 7-day free photo editing app. She skips the tiny text at the bottom of the registration page. Two months later, she notices £15 leaving her bank account every single month for a service she never uses.",
+      answers: ["fine print", "subscription", "recurring payment"]
+    },
+    {
+      code: "CASE #03 🎣",
+      title: "The Phishing Text",
+      text: "Noah receives a fake delivery message asking him to log in with his bank username and password. Ten minutes later, £400 disappears from his account. He reports the crime to his bank to reverse the card payment.",
+      answers: ["credentials", "unauthorised transaction", "fraud", "chargeback"]
+    },
+    {
+      code: "CASE #04 🎸",
+      title: "Buying a Rare Guitar",
+      text: "Elena wants to buy a vintage guitar from a private seller online. The seller demands a direct bank-to-bank transfer, but Elena insists on using a safe middleman platform. When the guitar arrives scratched, she knows the law is on her side and writes a formal letter to support.",
+      answers: ["wire transaction", "escrow", "consumer rights", "complaint"]
+    }
+  ];
+
+  const STORY_ANSWERS = ["upsell", "return window", "complaint", "refund", "escrow", "chargeback"];
+
+  const LISTENING_ITEMS = [
+    {
+      callLabel: "📞 Call #1",
+      audioText: "Hello, I am calling about the coffee machine I bought twenty days ago. I know your return window is only fourteen days, so I cannot send it back just because I changed my mind, right?",
+      statement: "The customer is still inside the shop's return window.",
+      answer: false
+    },
+    {
+      callLabel: "📞 Call #2",
+      audioText: "Good morning, fraud department! I just checked my banking app and saw an unauthorised transaction of three hundred pounds in Paris, even though I am sitting at home in London.",
+      statement: "The caller spotted a payment made without their permission.",
+      answer: true
+    },
+    {
+      callLabel: "📞 Call #3",
+      audioText: "Hi there! I would like to cancel my gym subscription before the next recurring payment is taken from my card on Monday.",
+      statement: "The caller wants to stop automatic regular payments.",
+      answer: true
+    },
+    {
+      callLabel: "📞 Call #4",
+      audioText: "We are terribly sorry, madam, but those black boots are completely out of stock in your size. However, we can place a back order for you and deliver them next Friday.",
+      statement: "The boots are available in the shop today for immediate pickup.",
+      answer: false
+    },
+    {
+      callLabel: "📞 Call #5",
+      audioText: "Do not worry about paying the private seller directly. Our escrow service will keep your money safe until you inspect the bicycle and confirm everything works.",
+      statement: "A neutral third party protects the buyer's money until delivery is confirmed.",
+      answer: true
+    }
+  ];
+
+  const READING_MCQS = [
+    {
+      q: "1. What happens if you place a back order on SafeShop?",
+      options: [
+        "You get the item delivered on the same afternoon.",
+        "You wait 14–21 working days for restock, and can cancel before shipping for a full refund.",
+        "You must pay extra fees if you decide to cancel before shipping."
+      ],
+      correctIndex: 1
+    },
+    {
+      q: "2. How long is SafeShop's return window for unused items?",
+      options: [
+        "48 hours after ordering.",
+        "7 days from payment.",
+        "14 days starting from the delivery date."
+      ],
+      correctIndex: 2
+    },
+    {
+      q: "3. Why does SafeShop warn buyers against paying private sellers via a direct wire transaction?",
+      options: [
+        "Because wire transfers take over two months to arrive.",
+        "Because SafeShop cannot recover lost money if fraud happens outside the platform.",
+        "Because wire transactions are only allowed for orders under £10."
+      ],
+      correctIndex: 1
+    },
+    {
+      q: "4. How is a £250 order protected on SafeShop?",
+      options: [
+        "The money is held in escrow until the buyer confirms safe delivery.",
+        "The seller receives the cash immediately before posting the item.",
+        "The buyer automatically gets a free VIP subscription."
+      ],
+      correctIndex: 0
+    },
+    {
+      q: "5. What does the fine print say about the £1 SafeShop VIP Club offer?",
+      options: [
+        "It is a one-time payment that expires automatically after 7 days.",
+        "It turns into a £14.99 monthly recurring payment unless cancelled 24 hours before the trial ends.",
+        "It gives you an unlimited 60-day return window on all items."
+      ],
+      correctIndex: 1
+    }
+  ];
+
+  let scores = { t1: 0, t2: 0, t3: 0, t4: 0, t5: 0 };
+  let tfSelections = {};
+  let mcqSelections = {};
+
+  function updateProgress() {
+    const total = scores.t1 + scores.t2 + scores.t3 + scores.t4 + scores.t5;
+    const max = 38;
+    const pct = Math.round((total / max) * 100);
+    document.getElementById("progressFill").style.width = `${pct}%`;
+    document.getElementById("xpBadge").textContent = `🏆 ${total} / ${max} pts`;
+
+    if (total === max) {
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 5000);
+    }
+  }
+
+  // British Voice Audio Engine (Vocabulary + Task 4)
+  let currentAudio = null;
+  let activeBtn = null;
+
+  function playBritishAudio(text, btn) {
+    if (activeBtn) activeBtn.classList.remove("playing");
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio = null;
+    }
+    window.speechSynthesis.cancel();
+
+    activeBtn = btn;
+    if (btn) btn.classList.add("playing");
+
+    const encoded = encodeURIComponent(text);
+    const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encoded}&tl=en-GB&client=tw-ob`;
+    const audio = new Audio(url);
+    currentAudio = audio;
+
+    audio.onended = () => {
+      if (btn) btn.classList.remove("playing");
+      activeBtn = null;
+    };
+
+    audio.onerror = () => {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-GB";
+      const voices = window.speechSynthesis.getVoices();
+      const ukVoice = voices.find(v => v.lang === "en-GB" || v.lang === "en_GB");
+      if (ukVoice) utter.voice = ukVoice;
+      utter.onend = () => {
+        if (btn) btn.classList.remove("playing");
+        activeBtn = null;
+      };
+      window.speechSynthesis.speak(utter);
+    };
+
+    audio.play().catch(() => audio.onerror());
+  }
+
+  // Render Vocabulary
+  function renderVocab() {
+    const grid = document.getElementById("vocabGrid");
+    VOCAB.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "vocab-card";
+      card.innerHTML = `
+        <div>
+          <div class="word-top">
+            <div>
+              <div class="word-num">Term #${String(index + 1).padStart(2, "0")}</div>
+              <div class="word-title">${item.emoji} ${item.word}</div>
+            </div>
+            <button class="audio-btn" title="Listen (UK)" onclick="playBritishAudio('${item.word.replace(/'/g, "\'")}', this)">🔊</button>
+          </div>
+          <div class="transcription">${item.ipa}</div>
+          <div class="translation">${item.ru}</div>
+          <div class="definition">${item.def}</div>
+        </div>
+        <div class="example-box">
+          <span><em>"${item.ex}"</em></span>
+          <button class="audio-btn" style="min-width:28px;height:28px;font-size:0.82rem;" title="Listen to example" onclick="playBritishAudio('${item.ex.replace(/'/g, "\'")}', this)">🔊</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  // Render Task 1
+  function renderTask1() {
+    const container = document.getElementById("matchList");
+    const keysList = document.getElementById("keysTask1");
+    const options = [...VOCAB.map(v => v.word)].sort();
+
+    TASK1_ITEMS.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "match-row";
+
+      const optsHtml = options.map(opt => `<option value="${opt}">${opt}</option>`).join("");
+      row.innerHTML = `
+        <div class="q-num">${idx + 1}</div>
+        <div class="match-sentence">${item.sentence}</div>
+        <select id="t1_sel_${idx}">
+          <option value="">— Выберите термин —</option>
+          ${optsHtml}
+        </select>
+      `;
+      container.appendChild(row);
+
+      const li = document.createElement("li");
+      li.innerHTML = `<strong>${idx + 1}.</strong> ${item.answer}`;
+      keysList.appendChild(li);
+    });
+  }
+
+  function checkTask1() {
+    let correct = 0;
+    TASK1_ITEMS.forEach((item, idx) => {
+      const sel = document.getElementById(`t1_sel_${idx}`);
+      sel.classList.remove("correct", "wrong");
+      if (sel.value === item.answer) {
+        sel.classList.add("correct");
+        correct++;
+      } else {
+        sel.classList.add("wrong");
+      }
+    });
+    scores.t1 = correct;
+    updateProgress();
+    document.getElementById("score1").textContent = `🎯 Результат: ${correct} из ${TASK1_ITEMS.length}`;
+  }
+
+  function resetTask1() {
+    TASK1_ITEMS.forEach((_, idx) => {
+      const sel = document.getElementById(`t1_sel_${idx}`);
+      sel.value = "";
+      sel.classList.remove("correct", "wrong");
+    });
+    scores.t1 = 0;
+    updateProgress();
+    document.getElementById("score1").textContent = "";
+  }
+
+  // Render Task 2
+  function renderTask2() {
+    const grid = document.getElementById("casesGrid");
+    CASES.forEach((c, cIdx) => {
+      const div = document.createElement("div");
+      div.className = "case-box";
+
+      const inputsHtml = c.answers.map((_, iIdx) => `
+        <input type="text" class="case-input" id="case_${cIdx}_inp_${iIdx}" placeholder="✍️ Term ${iIdx + 1}..." />
+      `).join("");
+
+      div.innerHTML = `
+        <div>
+          <span class="case-stamp">🕵️ ${c.code}</span>
+          <div class="case-title">${c.title}</div>
+          <p class="case-text">${c.text}</p>
+        </div>
+        <div>
+          <div class="case-prompt">Write ${c.answers.length} matching terms:</div>
+          <div class="case-inputs">${inputsHtml}</div>
+        </div>
+      `;
+      grid.appendChild(div);
+    });
+  }
+
+  function normalizeTerm(str) {
+    return str.trim().toLowerCase().replace(/unauthorized/g, "unauthorised").replace(/\s+/g, " ");
+  }
+
+  function checkTask2() {
+    let totalCorrect = 0;
+    CASES.forEach((c, cIdx) => {
+      const remaining = [...c.answers];
+      c.answers.forEach((_, iIdx) => {
+        const inp = document.getElementById(`case_${cIdx}_inp_${iIdx}`);
+        inp.classList.remove("correct", "wrong");
+        const val = normalizeTerm(inp.value);
+        const matchPos = remaining.indexOf(val);
+        if (val && matchPos !== -1) {
+          inp.classList.add("correct");
+          remaining.splice(matchPos, 1);
+          totalCorrect++;
+        } else {
+          inp.classList.add("wrong");
+        }
+      });
+    });
+    scores.t2 = totalCorrect;
+    updateProgress();
+    document.getElementById("score2").textContent = `🔎 Найдено терминов: ${totalCorrect} из 14`;
+  }
+
+  function resetTask2() {
+    CASES.forEach((c, cIdx) => {
+      c.answers.forEach((_, iIdx) => {
+        const inp = document.getElementById(`case_${cIdx}_inp_${iIdx}`);
+        inp.value = "";
+        inp.classList.remove("correct", "wrong");
+      });
+    });
+    scores.t2 = 0;
+    updateProgress();
+    document.getElementById("score2").textContent = "";
+  }
+
+  // Render Task 3 (No Word Bank)
+  function renderTask3() {
+    const story = document.getElementById("storyContainer");
+    story.innerHTML = `
+      Last week I ordered a smartwatch online ⌚. During checkout, the site tried to
+      <input type="text" class="gap-input" id="gap_0" placeholder="(1)"> me an expensive leather strap, which I declined.
+      When the watch arrived, the screen did not turn on 😟. Luckily, I was still inside the 14-day
+      <input type="text" class="gap-input" id="gap_1" placeholder="(2)">.
+      I contacted customer support and filed a formal
+      <input type="text" class="gap-input" id="gap_2" placeholder="(3)">, asking for a full
+      <input type="text" class="gap-input" id="gap_3" placeholder="(4)">.
+      At first, the seller ignored my emails. Next time I buy from an unknown store, I will definitely use an
+      <input type="text" class="gap-input" id="gap_4" placeholder="(5)"> service so my money stays protected 🛡️. In the end, my bank helped me get my money back through a
+      <input type="text" class="gap-input" id="gap_5" placeholder="(6)"> 🎉.
+    `;
+  }
+
+  function checkTask3() {
+    let correct = 0;
+    STORY_ANSWERS.forEach((ans, idx) => {
+      const inp = document.getElementById(`gap_${idx}`);
+      inp.classList.remove("correct", "wrong");
+      if (normalizeTerm(inp.value) === ans) {
+        inp.classList.add("correct");
+        correct++;
+      } else {
+        inp.classList.add("wrong");
+      }
+    });
+    scores.t3 = correct;
+    updateProgress();
+    document.getElementById("score3").textContent = `🎯 Результат: ${correct} из ${STORY_ANSWERS.length}`;
+  }
+
+  function resetTask3() {
+    STORY_ANSWERS.forEach((_, idx) => {
+      const inp = document.getElementById(`gap_${idx}`);
+      inp.value = "";
+      inp.classList.remove("correct", "wrong");
+    });
+    scores.t3 = 0;
+    updateProgress();
+    document.getElementById("score3").textContent = "";
+  }
+
+  // Render Task 4: Listening
+  function renderTask4() {
+    const list = document.getElementById("listenList");
+    const keysList = document.getElementById("keysTask4");
+
+    LISTENING_ITEMS.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "listen-row";
+      row.innerHTML = `
+        <div class="listen-left">
+          <button class="audio-btn" title="Listen to call" onclick="playBritishAudio('${item.audioText.replace(/'/g, "\'")}', this)">🔊</button>
+          <span class="listen-call-badge">${item.callLabel}</span>
+          <span class="listen-statement">${item.statement}</span>
+        </div>
+        <div class="tf-group">
+          <button class="tf-btn" id="tf_${idx}_true" onclick="selectTF(${idx}, true)">👍 True</button>
+          <button class="tf-btn" id="tf_${idx}_false" onclick="selectTF(${idx}, false)">👎 False</button>
+        </div>
+      `;
+      list.appendChild(row);
+
+      const li = document.createElement("li");
+      li.innerHTML = `<strong>${item.callLabel}: ${item.answer ? "True" : "False"}</strong> — <em>"${item.audioText}"</em>`;
+      keysList.appendChild(li);
+    });
+  }
+
+  function selectTF(idx, val) {
+    tfSelections[idx] = val;
+    const btnT = document.getElementById(`tf_${idx}_true`);
+    const btnF = document.getElementById(`tf_${idx}_false`);
+    btnT.classList.remove("selected", "correct", "wrong");
+    btnF.classList.remove("selected", "correct", "wrong");
+    if (val) btnT.classList.add("selected");
+    else btnF.classList.add("selected");
+  }
+
+  function checkTask4() {
+    let correct = 0;
+    LISTENING_ITEMS.forEach((item, idx) => {
+      const btnT = document.getElementById(`tf_${idx}_true`);
+      const btnF = document.getElementById(`tf_${idx}_false`);
+      btnT.classList.remove("correct", "wrong");
+      btnF.classList.remove("correct", "wrong");
+
+      const chosen = tfSelections[idx];
+      if (chosen === undefined) return;
+
+      const active = chosen ? btnT : btnF;
+      if (chosen === item.answer) {
+        active.classList.add("correct");
+        correct++;
+      } else {
+        active.classList.add("wrong");
+      }
+    });
+    scores.t4 = correct;
+    updateProgress();
+    document.getElementById("score4").textContent = `🎧 Результат: ${correct} из ${LISTENING_ITEMS.length}`;
+  }
+
+  function resetTask4() {
+    tfSelections = {};
+    LISTENING_ITEMS.forEach((_, idx) => {
+      document.getElementById(`tf_${idx}_true`).classList.remove("selected", "correct", "wrong");
+      document.getElementById(`tf_${idx}_false`).classList.remove("selected", "correct", "wrong");
+    });
+    scores.t4 = 0;
+    updateProgress();
+    document.getElementById("score4").textContent = "";
+  }
+
+  // Render Task 5: Reading
+  function renderTask5() {
+    const list = document.getElementById("mcqList");
+    const keysList = document.getElementById("keysTask5");
+    const letters = ["A", "B", "C"];
+
+    READING_MCQS.forEach((item, qIdx) => {
+      const div = document.createElement("div");
+      div.className = "mcq-item";
+
+      const optsHtml = item.options.map((opt, oIdx) => `
+        <label class="mcq-opt" id="mcq_${qIdx}_opt_${oIdx}" onclick="selectMCQ(${qIdx}, ${oIdx})">
+          <input type="radio" name="mcq_${qIdx}" value="${oIdx}" />
+          <span><strong>${letters[oIdx]}.</strong> ${opt}</span>
+        </label>
+      `).join("");
+
+      div.innerHTML = `
+        <div class="mcq-q">${item.q}</div>
+        <div class="mcq-options">${optsHtml}</div>
+      `;
+      list.appendChild(div);
+
+      const li = document.createElement("li");
+      li.innerHTML = `<strong>${qIdx + 1}. ${letters[item.correctIndex]}</strong> (${item.options[item.correctIndex]})`;
+      keysList.appendChild(li);
+    });
+  }
+
+  function selectMCQ(qIdx, oIdx) {
+    mcqSelections[qIdx] = oIdx;
+    READING_MCQS[qIdx].options.forEach((_, idx) => {
+      document.getElementById(`mcq_${qIdx}_opt_${idx}`).classList.remove("correct", "wrong");
+    });
+  }
+
+  function checkTask5() {
+    let correct = 0;
+    READING_MCQS.forEach((item, qIdx) => {
+      item.options.forEach((_, oIdx) => {
+        document.getElementById(`mcq_${qIdx}_opt_${oIdx}`).classList.remove("correct", "wrong");
+      });
+      const chosen = mcqSelections[qIdx];
+      if (chosen === undefined) return;
+      const label = document.getElementById(`mcq_${qIdx}_opt_${chosen}`);
+      if (chosen === item.correctIndex) {
+        label.classList.add("correct");
+        correct++;
+      } else {
+        label.classList.add("wrong");
+      }
+    });
+    scores.t5 = correct;
+    updateProgress();
+    document.getElementById("score5").textContent = `📖 Результат: ${correct} из ${READING_MCQS.length}`;
+  }
+
+  function resetTask5() {
+    mcqSelections = {};
+    READING_MCQS.forEach((item, qIdx) => {
+      const radios = document.getElementsByName(`mcq_${qIdx}`);
+      radios.forEach(r => r.checked = false);
+      item.options.forEach((_, oIdx) => {
+        document.getElementById(`mcq_${qIdx}_opt_${oIdx}`).classList.remove("correct", "wrong");
+      });
+    });
+    scores.t5 = 0;
+    updateProgress();
+    document.getElementById("score5").textContent = "";
+  }
+
+  function toggleKeys() {
+    const panel = document.getElementById("keysPanel");
+    const btn = document.getElementById("toggleKeysBtn");
+    panel.classList.toggle("open");
+    btn.textContent = panel.classList.contains("open") ? "🙈 Скрыть ключи" : "🔑 Показать ключи";
+  }
+
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  renderVocab();
+  renderTask1();
+  renderTask2();
+  renderTask3();
+  renderTask4();
+  renderTask5();
+</script>
+</body>
+</html>
